@@ -1,0 +1,57 @@
+<section class="section features" id="features">
+  <div class="section-inner">
+    <div class="features-content">
+        <div class="features-head">
+          <span class="eyebrow">Features</span>
+          <h2 class="features-title">Everything a sales team actually uses</h2>
+          <p class="features-sub">No bloat, no modules you'll never touch — just the tools that move a lead to a customer.</p>
+        </div>
+
+      <div class="features-list">
+        @for (feature of features; track feature.title; let i = $index) {
+          <article class="feature-card" [class.feature-card-reverse]="i % 2 === 1">
+            <div class="feature-image-wrap">
+              <img [src]="feature.image" [alt]="feature.imageAlt" loading="lazy" />
+              <span class="feature-number">0{{ i + 1 }}</span>
+            </div>
+
+            <div class="feature-copy">
+              <div class="feature-icon">
+            @switch (feature.icon) {
+              @case ('leads') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3.2"/><path d="M2.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="7" r="2.4"/><path d="M14.5 13.6c2.6.2 4.5 2.2 4.9 5"/></svg>
+              }
+              @case ('bell') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9.5a6 6 0 0 1 12 0c0 4.5 1.5 6 1.5 6h-15s1.5-1.5 1.5-6Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+              }
+              @case ('contact') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.5-1.7 1.7-2.6 3-2.6s2.5.9 3 2.6"/><path d="M14.5 9.5h4"/><path d="M14.5 13h4"/></svg>
+              }
+              @case ('tasks') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.2 10.5 14.5 16 9"/></svg>
+              }
+              @case ('reports') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10"/><path d="M11 20V4"/><path d="M18 20v-7"/><path d="M2.5 20.5h19"/></svg>
+              }
+              @case ('import') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v11"/><path d="M7.5 10 12 14.5 16.5 10"/><path d="M4 18.5h16"/></svg>
+              }
+              @case ('integrations') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/></svg>
+              }
+            }
+              </div>
+              <h3 class="feature-title">{{ feature.title }}</h3>
+              <p class="feature-desc">{{ feature.desc }}</p>
+              <ul class="feature-points">
+                @for (point of feature.points; track point) {
+                  <li>{{ point }}</li>
+                }
+              </ul>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

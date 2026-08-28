@@ -1,0 +1,67 @@
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="section-inner hero-inner">
+    <div class="hero-main">
+      <div class="hero-copy">
+        <span class="eyebrow">Smart CRM for growing teams</span>
+
+        <h1 class="hero-title">
+          Chase fewer spreadsheets.<br />
+          <span>Close more deals.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Anthrolead keeps every lead, follow-up, and task in one pipeline your
+          team can't lose track of — from first contact to closed deal.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#get-started" class="btn btn-primary">Start 7-Day Free Trial <span aria-hidden="true">→</span></a>
+          <a href="#contact" class="btn btn-ghost-dark">Book a Free Demo</a>
+        </div>
+
+        <div class="trust-line">
+          <span class="trust-avatars" aria-hidden="true"><i>AK</i><i>RM</i><i>PS</i></span>
+          <span>Trusted by 500+ growing teams</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Anthrolead CRM dashboard preview">
+        <div class="visual-backdrop"></div>
+        <div class="dashboard-window">
+          <div class="window-bar"><span></span><span></span><span></span><b>Anthrolead workspace</b></div>
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1100&q=85" alt="CRM analytics dashboard" />
+          <div class="dashboard-overlay"></div>
+        </div>
+        <div class="hero-float-card hero-float-top"><span class="float-icon">↗</span><span><b>+18.4%</b><small>Pipeline growth</small></span></div>
+        <div class="hero-float-card hero-float-bottom"><span class="float-check">✓</span><span><b>Follow-up complete</b><small>Amit Sharma · just now</small></span></div>
+      </div>
+    </div>
+
+    <div class="pipeline-strip" role="img" aria-label="A lead moving through the stages: New, Contacted, Follow Up, Qualified, Converted">
+      <div class="pipeline-track">
+        @for (stage of stages; track stage.label) {
+          <div class="pipeline-stage">
+            <span class="stage-dot" [style.background]="'var(' + stage.colorVar + ')'"></span>
+            <span class="stage-label">{{ stage.label }}</span>
+            <span class="stage-count">{{ stage.count }}</span>
+          </div>
+        }
+        <div class="traveling-card">
+          <span class="traveling-avatar">AS</span>
+          <span class="traveling-name">Amit Sharma</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      @for (stat of stats; track stat.label) {
+        <div class="hero-stat">
+          <span class="hero-stat-value">{{ stat.value }}</span>
+          <span class="hero-stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

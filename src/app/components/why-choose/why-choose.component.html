@@ -1,0 +1,18 @@
+<section class="section why" id="why">
+  <div class="section-inner">
+    <div class="why-head">
+      <span class="eyebrow">Why Anthrolead</span>
+      <h2 class="why-title">Built to be used, not just installed</h2>
+    </div>
+
+    <div class="why-grid">
+      @for (reason of reasons; track reason.title; let i = $index) {
+        <div class="why-item">
+          <span class="why-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <h3>{{ reason.title }}</h3>
+          <p>{{ reason.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

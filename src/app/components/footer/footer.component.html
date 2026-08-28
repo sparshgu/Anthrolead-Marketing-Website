@@ -1,0 +1,26 @@
+<footer class="footer">
+  <div class="section-inner footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="assets/logo-mark.png" alt="Anthrolead" width="22" height="22" />
+        <span class="logo-text">Anthro<em>lead</em></span>
+      </div>
+      <p>Smart CRM. Easy Management. Better Results.</p>
+    </div>
+
+    <nav class="footer-links">
+      <a [routerLink]="['/']" fragment="features">Features</a>
+      <a [routerLink]="['/']" fragment="why">Why Anthrolead</a>
+      <a routerLink="/pricing">Pricing</a>
+      <a [routerLink]="['/']" fragment="contact">Contact</a>
+    </nav>
+
+    <div class="footer-legal">
+      <span>&copy; {{ year }} Anthrolead. All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>

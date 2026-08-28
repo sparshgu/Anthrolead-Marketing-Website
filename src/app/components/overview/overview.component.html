@@ -1,0 +1,65 @@
+<section class="section overview">
+  <div class="section-inner overview-grid">
+    <div class="overview-copy">
+      <span class="eyebrow">Overview</span>
+      <h2 class="overview-title">One workspace for the whole customer journey</h2>
+      <p class="overview-desc">
+        Anthrolead is a powerful yet easy-to-use CRM built to help businesses
+        manage leads, build stronger relationships, and close more deals —
+        without switching between five different tools.
+      </p>
+
+      <ul class="overview-points">
+        @for (point of points; track point) {
+          <li>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="9" fill="var(--accent-soft)" />
+              <path d="M5.5 9.2 L7.8 11.5 L12.5 6.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>{{ point }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="overview-panel" aria-hidden="true">
+      <div class="panel-card">
+        <div class="panel-head">
+          <span class="panel-title">Leads by status</span>
+          <span class="panel-range">This month</span>
+        </div>
+
+        <div class="panel-body">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 42 42" class="donut">
+              @for (segment of breakdown; track segment.label; let i = $index) {
+                <circle
+                  cx="21" cy="21" r="15.9"
+                  fill="transparent"
+                  [attr.stroke]="'var(' + segment.colorVar + ')'"
+                  stroke-width="6"
+                  [style.strokeDasharray]="segment.value + ' ' + (100 - segment.value)"
+                  [style.strokeDashoffset]="-getOffset(i)"
+                />
+              }
+            </svg>
+            <div class="donut-center">
+              <span class="donut-total">2,436</span>
+              <span class="donut-total-label">Total</span>
+            </div>
+          </div>
+
+          <ul class="legend">
+            @for (segment of breakdown; track segment.label) {
+              <li>
+                <span class="legend-dot" [style.background]="'var(' + segment.colorVar + ')'"></span>
+                {{ segment.label }}
+                <b>{{ segment.value }}%</b>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

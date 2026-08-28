@@ -1,0 +1,147 @@
+.get-started {
+  background: var(--paper);
+}
+
+.get-started-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  background: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 56px;
+}
+
+.gs-title {
+  color: var(--white);
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 700;
+  margin-top: 16px;
+  max-width: 420px;
+}
+
+.gs-desc {
+  color: var(--text-muted-dark);
+  font-size: 15.5px;
+  margin-top: 14px;
+  max-width: 420px;
+}
+
+.gs-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.get-started .btn-ghost-light {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--ink-border);
+}
+
+.get-started .btn-ghost-light:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.gs-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink-border);
+}
+
+.gs-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14.5px;
+  color: var(--white);
+}
+
+.gs-contact-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+}
+
+.gs-form-card {
+  background: var(--paper-card);
+  border-radius: var(--radius-md);
+  padding: 32px;
+}
+
+.gs-form-title {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.gs-form-sub {
+  font-size: 13.5px;
+  color: var(--text-muted-light);
+  margin-top: 6px;
+}
+
+.gs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.gs-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted-light);
+}
+
+.gs-form input {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--paper-border);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.gs-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.gs-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.gs-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--accent);
+}
+
+.gs-success h3 {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.gs-success p {
+  color: var(--text-muted-light);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .get-started-grid {
+    grid-template-columns: 1fr;
+    padding: 40px 24px;
+  }
+}
