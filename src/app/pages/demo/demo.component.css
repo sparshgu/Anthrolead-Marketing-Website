@@ -70,6 +70,7 @@
 .contact-list { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; text-align: left; }
 .contact-list li { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 14px 18px; font-size: 15px; word-break: break-word; }
 .contact-list a:hover { color: var(--lime); }
+.demo-social { margin-top: 26px; }
 
 @media (max-width: 960px) {
   .demo-hero-grid, .vids, .steps { grid-template-columns: 1fr; }

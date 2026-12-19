@@ -124,8 +124,12 @@ a.gs-contact-tile:hover {
   border-color: rgba(163, 230, 126, 0.45);
 }
 
+.gs-social {
+  margin-top: 26px;
+}
+
 .gs-tagline {
-  margin-top: 28px;
+  margin-top: 24px;
   font-size: 16px;
   font-weight: 500;
   color: var(--text-muted-dark);
