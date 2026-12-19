@@ -15,9 +15,19 @@ export class GetStartedComponent {
   phone = '';
   submitted = signal(false);
 
+  contactItems = [
+    { label: 'www.anthrolead.in', href: 'https://www.anthrolead.in', external: true },
+    { label: 'anthrolead@gmail.com', href: 'mailto:anthrolead@gmail.com', external: false },
+    { label: '+91 70117 91093', href: 'tel:+917011791093', external: false },
+    { label: '+91 99718 93947', href: 'tel:+919971893947', external: false },
+    { label: '+91 99567 24004', href: 'tel:+919956724004', external: false },
+    { label: 'Noida, Uttar Pradesh, India', href: '', external: false },
+  ];
+
   onSubmit(): void {
-    // Placeholder — wire this up to POST /api/leads on the Anthrolead
-    // backend once that endpoint exists.
+    if (!this.name.trim() || !this.email.trim() || !this.phone.trim()) {
+      return;
+    }
     this.submitted.set(true);
   }
 }

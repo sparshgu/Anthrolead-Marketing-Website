@@ -1,12 +1,13 @@
 import { Component, OnDestroy, signal } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { CRM_LOGIN_URL } from './core/config';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, HeaderComponent, FooterComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent],
   styleUrl: './app.component.css',
   template: `
     <app-header />
@@ -24,7 +25,7 @@ import { FooterComponent } from './components/footer/footer.component';
           <h2 id="login-prompt-title">Ready to manage your leads?</h2>
           <p>Log in to your Anthrolead workspace and keep every opportunity moving forward.</p>
           <div class="prompt-actions">
-            <a routerLink="/login" class="btn btn-primary" (click)="closeLoginPrompt()">Login Now <span aria-hidden="true">→</span></a>
+            <a [href]="loginUrl" class="btn btn-primary" (click)="closeLoginPrompt()">Login Now <span aria-hidden="true">→</span></a>
             <button type="button" class="prompt-later" (click)="closeLoginPrompt()">Maybe later</button>
           </div>
         </section>
@@ -33,6 +34,7 @@ import { FooterComponent } from './components/footer/footer.component';
   `,
 })
 export class AppComponent implements OnDestroy {
+  readonly loginUrl = CRM_LOGIN_URL;
   showLoginPrompt = signal(false);
   private readonly promptTimer: ReturnType<typeof setTimeout>;
 

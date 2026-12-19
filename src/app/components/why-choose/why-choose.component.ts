@@ -8,11 +8,44 @@ import { Component } from '@angular/core';
 })
 export class WhyChooseComponent {
   reasons = [
-    { title: 'Easy to use', desc: 'A friendly interface your team adopts on day one, no training deck required.' },
-    { title: 'All-in-one solution', desc: 'Leads, contacts, tasks, and reports live in one place — not five different tabs.' },
-    { title: 'Boost productivity', desc: 'Automated follow-ups and reminders mean fewer things fall through the cracks.' },
-    { title: 'Data security', desc: 'Your customer data is protected with enterprise-grade security, always.' },
-    { title: 'Always here for you', desc: 'Get expert support whenever you need it — not just during business hours.' },
-    { title: 'Built for growth', desc: 'Scales with your business, whether you have 5 leads a week or 5,000.' },
+    {
+      title: 'Easy to Use',
+      desc: 'User-friendly interface for faster adoption.',
+    },
+    {
+      title: 'All-in-One Solution',
+      desc: 'Manage leads, contacts, tasks and more in one place.',
+    },
+    {
+      title: 'Boost Productivity',
+      desc: 'Automate workflows and save valuable time.',
+    },
+    {
+      title: 'Data Security',
+      desc: 'Your data is safe with enterprise-grade security.',
+    },
+    {
+      title: 'Always Here for You',
+      desc: 'Get expert support whenever you need it.',
+    },
+    {
+      title: 'Built for Growth',
+      desc: 'Scales with your business today and tomorrow.',
+    },
+  ];
+
+  stackGroups = [
+    {
+      label: 'Lead Channels',
+      tags: ['WhatsApp Business', 'Web Forms', 'Excel & CSV', 'Click-to-Call', 'Email Sync'],
+    },
+    {
+      label: 'Workflow & Team',
+      tags: ['Follow-up Alerts', 'Auto Assignment', 'Task Priorities', 'Activity Logs', 'Custom Stages'],
+    },
+    {
+      label: 'Access & Security',
+      tags: ['Desktop Web', 'Mobile Access', 'Role-Based Access', 'Cloud Backup', 'PDF & Excel Export'],
+    },
   ];
 }

@@ -1,0 +1,155 @@
+<main class="demo-page">
+  <section class="demo-hero" id="book">
+    <div class="section-inner demo-hero-grid">
+      <div class="demo-copy">
+        <h1>Book your free <em>Anthrolead</em> demo</h1>
+        <p class="demo-sub">
+          See how Anthrolead helps your team manage leads, never miss a
+          follow-up and close more deals. Tell us a little about your business
+          and pick a time that suits you.
+        </p>
+
+        <ul class="demo-checks">
+          @for (item of highlights; track item) {
+            <li>
+              <span class="demo-check-dot" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.5 17 19 7"/></svg>
+              </span>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="formcard">
+        <h2>Request your demo</h2>
+        <p class="form-sub">Takes less than a minute.</p>
+
+        <form (ngSubmit)="onSubmit()" novalidate>
+          <div class="fg">
+            <label>
+              Your name
+              <input type="text" name="name" [(ngModel)]="name" autocomplete="name" placeholder="Prince Gupta" />
+            </label>
+            <label>
+              Company
+              <input type="text" name="company" [(ngModel)]="company" autocomplete="organization" placeholder="Company name" />
+            </label>
+            <label>
+              Work email
+              <input type="email" name="email" [(ngModel)]="email" autocomplete="email" placeholder="you@company.com" />
+            </label>
+            <label>
+              Phone / WhatsApp
+              <input type="tel" name="phone" [(ngModel)]="phone" autocomplete="tel" placeholder="70117 91093" />
+            </label>
+            <label>
+              Team size
+              <select name="teamSize" [(ngModel)]="teamSize">
+                <option value="">Select</option>
+                <option>1–10 staff</option>
+                <option>11–25 staff</option>
+                <option>26–50 staff</option>
+                <option>50+ staff</option>
+              </select>
+            </label>
+            <label>
+              Preferred date
+              <input type="date" name="preferredDate" [(ngModel)]="preferredDate" [min]="minDate" />
+            </label>
+            <label class="full">
+              Preferred time
+              <select name="preferredTime" [(ngModel)]="preferredTime">
+                <option>Morning (10 AM – 1 PM)</option>
+                <option>Afternoon (1 PM – 5 PM)</option>
+                <option>Evening (5 PM – 8 PM)</option>
+              </select>
+            </label>
+            <label class="full">
+              Anything we should know? (optional)
+              <textarea name="notes" [(ngModel)]="notes" placeholder="e.g. we are a real estate team using Excel today"></textarea>
+            </label>
+          </div>
+
+          <p class="err" role="alert">{{ errorMsg() }}</p>
+          <button class="btn btn-primary submit-btn" type="submit">Request my demo</button>
+        </form>
+
+        @if (submitted()) {
+          <div class="result" role="status">
+            <strong>Your request is ready.</strong> Choose how to send it to our team:
+            <div class="result-actions">
+              <a class="btn btn-primary" [href]="whatsappHref()" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+              <a class="btn btn-ghost-light" [href]="mailtoHref()" target="_blank" rel="noopener noreferrer">Send by email</a>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section demo-videos" id="videos">
+    <div class="section-inner">
+      <div class="demo-head">
+        <h2>Watch before your demo</h2>
+        <p>
+          New to CRM software? These short YouTube tutorials show how a lead
+          pipeline, follow-ups and reports work in practice.
+        </p>
+      </div>
+
+      <div class="vids">
+        @for (vid of videos; track vid.url) {
+          <a class="vid" [href]="vid.url" target="_blank" rel="noopener noreferrer">
+            <div class="thumb" aria-hidden="true"><i></i></div>
+            <div class="vb">
+              <h3>{{ vid.title }}</h3>
+              <small>{{ vid.meta }}</small>
+              <em>Watch on YouTube</em>
+            </div>
+          </a>
+        }
+      </div>
+
+      <p class="note">
+        These are general CRM tutorials from other channels. Our own Anthrolead
+        walkthrough is shown live in your demo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section demo-how">
+    <div class="section-inner">
+      <div class="demo-head dark">
+        <h2>How your demo works</h2>
+        <p>Three simple steps from request to a working workspace.</p>
+      </div>
+
+      <div class="steps">
+        @for (step of steps; track step.num) {
+          <article class="step">
+            <span class="step-badge">{{ step.num }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.desc }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section demo-contact" id="contact">
+    <div class="section-inner demo-contact-inner">
+      <h2>Prefer to talk right now?</h2>
+      <p>Call or write to us any time.</p>
+
+      <ul class="contact-list">
+        <li><a href="mailto:anthrolead@gmail.com">anthrolead&#64;gmail.com</a></li>
+        <li><a href="tel:+917011791093">+91 70117 91093</a></li>
+        <li><a href="tel:+919971893947">+91 99718 93947</a></li>
+        <li><a href="tel:+919956724004">+91 99567 24004</a></li>
+        <li>Noida, Uttar Pradesh, India</li>
+        <li><a routerLink="/">Back to the Anthrolead home page →</a></li>
+      </ul>
+    </div>
+  </section>
+</main>

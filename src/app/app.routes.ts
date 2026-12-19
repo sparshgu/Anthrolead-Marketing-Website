@@ -15,5 +15,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/pricing/pricing.component').then((m) => m.PricingComponent),
     title: 'Pricing — Anthrolead',
   },
+  {
+    path: 'demo',
+    loadComponent: () => import('./pages/demo/demo.component').then((m) => m.DemoComponent),
+    title: 'Book a Free Demo — Anthrolead',
+  },
   { path: '**', redirectTo: '' },
 ];

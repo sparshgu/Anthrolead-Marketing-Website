@@ -1,67 +1,161 @@
-<section class="hero" id="top">
-  <div class="hero-glow" aria-hidden="true"></div>
+<section class="hero-wrapper" id="top">
+  <div class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-aurora" aria-hidden="true"></div>
 
-  <div class="section-inner hero-inner">
-    <div class="hero-main">
-      <div class="hero-copy">
-        <span class="eyebrow">Smart CRM for growing teams</span>
-
-        <h1 class="hero-title">
-          Chase fewer spreadsheets.<br />
-          <span>Close more deals.</span>
-        </h1>
-
-        <p class="hero-sub">
-          Anthrolead keeps every lead, follow-up, and task in one pipeline your
-          team can't lose track of — from first contact to closed deal.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#get-started" class="btn btn-primary">Start 7-Day Free Trial <span aria-hidden="true">→</span></a>
-          <a href="#contact" class="btn btn-ghost-dark">Book a Free Demo</a>
-        </div>
-
-        <div class="trust-line">
-          <span class="trust-avatars" aria-hidden="true"><i>AK</i><i>RM</i><i>PS</i></span>
-          <span>Trusted by 500+ growing teams</span>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-label="Anthrolead CRM dashboard preview">
-        <div class="visual-backdrop"></div>
-        <div class="dashboard-window">
-          <div class="window-bar"><span></span><span></span><span></span><b>Anthrolead workspace</b></div>
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1100&q=85" alt="CRM analytics dashboard" />
-          <div class="dashboard-overlay"></div>
-        </div>
-        <div class="hero-float-card hero-float-top"><span class="float-icon">↗</span><span><b>+18.4%</b><small>Pipeline growth</small></span></div>
-        <div class="hero-float-card hero-float-bottom"><span class="float-check">✓</span><span><b>Follow-up complete</b><small>Amit Sharma · just now</small></span></div>
-      </div>
+    <!-- Signature horizontal connector rails with open nodes -->
+    <div class="rail rail-left" aria-hidden="true">
+      <span class="rail-node-lg"></span>
+      <span class="rail-line"></span>
+      <span class="rail-node-sm"></span>
+    </div>
+    <div class="rail rail-right" aria-hidden="true">
+      <span class="rail-node-sm"></span>
+      <span class="rail-line"></span>
+      <span class="rail-node-lg"></span>
     </div>
 
-    <div class="pipeline-strip" role="img" aria-label="A lead moving through the stages: New, Contacted, Follow Up, Qualified, Converted">
-      <div class="pipeline-track">
-        @for (stage of stages; track stage.label) {
-          <div class="pipeline-stage">
-            <span class="stage-dot" [style.background]="'var(' + stage.colorVar + ')'"></span>
-            <span class="stage-label">{{ stage.label }}</span>
-            <span class="stage-count">{{ stage.count }}</span>
+    <div class="section-inner hero-inner">
+      <div class="hero-split">
+        <!-- Left Copy -->
+        <div class="hero-copy">
+          <a href="#pricing" class="hero-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Smart CRM · 7-Day Free Trial Available
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <h1 class="hero-title">
+            Make every relationship
+            <span class="hero-highlight">worth growing.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Smart CRM. Easy Management. Manage leads, automate follow-ups, and grow
+            your business — all from one calm workspace.
+          </p>
+
+          <div class="hero-actions">
+            <a routerLink="/demo" class="btn btn-primary hero-cta-main">
+              Book a Free Demo
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#pricing" class="btn btn-ghost-light">Start 7-Day Free Trial</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-avatars" aria-hidden="true">
+              <i>AK</i><i>RM</i><i>PS</i><i>+</i>
+            </div>
+            <div class="trust-copy">
+              <strong>Trusted by 20+ growing teams</strong>
+              <span>Easy to use · Powerful features · Secure &amp; reliable</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Dark-Emerald Bento Showcase with Soft Glow -->
+        <div class="hero-showcase" aria-label="Interactive Anthrolead CRM preview">
+          <div class="showcase-glow" aria-hidden="true"></div>
+
+          <!-- Floating Conversion Card -->
+          <div class="float-chip float-top">
+            <div class="spark-badge" aria-hidden="true">
+              <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
+                <path d="M1 13L7 8.5L13 10.5L19 4L25 1.5" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <strong>+28.5%</strong>
+              <span>Conversion rate</span>
+            </div>
+          </div>
+
+          <div class="bento-frame">
+            <div class="frame-header">
+              <div class="frame-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-url">app.anthrolead.in · Live Pipeline</span>
+            </div>
+
+            <!-- Dark Glass KPI Row -->
+            <div class="frame-kpis">
+              @for (kpi of previewKpis; track kpi.label) {
+                <div class="frame-kpi">
+                  <span class="fk-label">{{ kpi.label }}</span>
+                  <div class="fk-row">
+                    <strong>{{ kpi.value }}</strong>
+                    <span class="fk-delta">{{ kpi.delta }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- Crisp White Interactive Lead Tray -->
+            <div class="frame-tray">
+              <div class="tray-head">
+                <span class="tray-title">Active Pipeline</span>
+                <div class="tray-filters" role="tablist" aria-label="Filter preview leads">
+                  @for (f of filters; track f) {
+                    <button
+                      type="button"
+                      class="filter-chip"
+                      [class.active]="activeStage() === f"
+                      (click)="setFilter(f)"
+                    >
+                      {{ f }}
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="tray-list">
+                @for (lead of visibleLeads(); track lead.name) {
+                  <div class="tray-row">
+                    <div class="lead-avatar">{{ lead.initials }}</div>
+                    <div class="lead-info">
+                      <strong>{{ lead.name }}</strong>
+                      <span>{{ lead.company }}</span>
+                    </div>
+                    <div class="lead-meta">
+                      <span class="lead-val">{{ lead.value }}</span>
+                      <span class="stage-pill" [style.background]="lead.badgeBg">{{ lead.stage }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Activity Toast -->
+          <div class="float-chip float-bottom">
+            <span class="toast-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Follow-up complete</strong>
+              <span>Amit Sharma · ABC Pvt. Ltd. · just now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trusted Teams Strip -->
+      <div class="trusted-strip" aria-label="Growing teams using Anthrolead">
+        @for (team of trustedTeams; track team) {
+          <span>{{ team }}</span>
+        }
+      </div>
+
+      <!-- 5-Stat Summary Strip -->
+      <div class="stats-strip">
+        @for (stat of summaryStats; track stat.label) {
+          <div class="stat-tile">
+            <span class="stat-bar" [style.background]="stat.accent" aria-hidden="true"></span>
+            <strong class="stat-value">{{ stat.value }}</strong>
+            <span class="stat-label">{{ stat.label }}</span>
           </div>
         }
-        <div class="traveling-card">
-          <span class="traveling-avatar">AS</span>
-          <span class="traveling-name">Amit Sharma</span>
-        </div>
       </div>
-    </div>
-
-    <div class="hero-stats">
-      @for (stat of stats; track stat.label) {
-        <div class="hero-stat">
-          <span class="hero-stat-value">{{ stat.value }}</span>
-          <span class="hero-stat-label">{{ stat.label }}</span>
-        </div>
-      }
     </div>
   </div>
 </section>

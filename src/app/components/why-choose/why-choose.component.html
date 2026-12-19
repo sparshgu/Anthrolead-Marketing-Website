@@ -1,18 +1,81 @@
 <section class="section why" id="why">
   <div class="section-inner">
     <div class="why-head">
-      <span class="eyebrow">Why Anthrolead</span>
-      <h2 class="why-title">Built to be used, not just installed</h2>
+      <h2 class="why-title">Why choose Anthrolead?</h2>
+      <p class="why-sub">
+        Simple to use, powerful where it counts, and built to grow with your business.
+      </p>
     </div>
 
     <div class="why-grid">
-      @for (reason of reasons; track reason.title; let i = $index) {
-        <div class="why-item">
-          <span class="why-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+      @for (reason of reasons; track reason.title) {
+        <article class="why-card">
+          <span class="why-dot" aria-hidden="true"><i></i></span>
           <h3>{{ reason.title }}</h3>
           <p>{{ reason.desc }}</p>
-        </div>
+        </article>
       }
+    </div>
+
+    <!-- Connected Ecosystem Diagram (Codecov 07-section style) -->
+    <div class="stack-card">
+      <div class="stack-head">
+        <h3>Integrations and access for every sales stack</h3>
+        <p>Work from anywhere with mobile access, smart channels, and role-based security.</p>
+      </div>
+
+      <div class="flow-diagram" aria-label="Anthrolead CRM integration flow">
+        <div class="flow-node">
+          <span class="node-kicker">LEAD SOURCES</span>
+          <div class="node-chips">
+            <span>WhatsApp</span>
+            <span>Excel</span>
+            <span>Web Forms</span>
+            <span>Calls</span>
+          </div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">
+          <span class="fc-line"></span>
+          <span class="fc-pill">Auto-sync leads</span>
+          <span class="fc-line"></span>
+        </div>
+
+        <div class="flow-node flow-core">
+          <span class="node-badge">Anthrolead Core</span>
+          <strong>Pipeline + Reminders + Tasks</strong>
+          <small>360° customer timeline</small>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">
+          <span class="fc-line"></span>
+          <span class="fc-pill">Real-time insights</span>
+          <span class="fc-line"></span>
+        </div>
+
+        <div class="flow-node">
+          <span class="node-kicker">TEAM OUTPUT</span>
+          <div class="node-chips">
+            <span>Desktop</span>
+            <span>Mobile</span>
+            <span>Reports</span>
+            <span>Exports</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-columns">
+        @for (group of stackGroups; track group.label) {
+          <div class="stack-col">
+            <h4>{{ group.label }}</h4>
+            <div class="stack-tags">
+              @for (tag of group.tags; track tag) {
+                <span>{{ tag }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
     </div>
   </div>
 </section>

@@ -8,7 +8,7 @@
 .login-brand {
   position: relative;
   flex: 1.15;
-  background: linear-gradient(160deg, #0a1428 0%, #0c1c3d 55%, #0a1428 100%);
+  background: linear-gradient(160deg, #061a14 0%, #0a2b21 55%, #061a14 100%);
   padding: 56px 64px 64px;
   overflow: hidden;
   display: flex;
@@ -19,7 +19,7 @@
   position: absolute;
   inset: -10% -10% auto -10%;
   height: 60%;
-  background: radial-gradient(50% 60% at 20% 10%, rgba(47, 111, 239, 0.35), transparent 70%);
+  background: radial-gradient(50% 60% at 20% 10%, rgba(16, 185, 129, 0.35), transparent 70%);
   pointer-events: none;
 }
 
@@ -92,7 +92,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(91, 141, 255, 0.18);
+  background: rgba(52, 211, 153, 0.18);
   color: var(--accent-2);
   display: flex;
   align-items: center;
@@ -112,7 +112,7 @@
 
 .phone-mock {
   width: 108px;
-  background: #0d1730;
+  background: #082018;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 10px 8px;
@@ -273,7 +273,7 @@
   background: var(--paper-card);
   border-radius: var(--radius-lg);
   padding: 44px 40px;
-  box-shadow: 0 30px 60px -30px rgba(10, 20, 40, 0.35);
+  box-shadow: 0 30px 60px -30px rgba(6, 26, 20, 0.35);
   margin-left: -64px;
   z-index: 2;
 }
@@ -467,6 +467,11 @@
   }
 
   .login-card {
-    padding: 32px 24px;
+    padding: 28px 20px;
+  }
+
+  .login-row {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 }

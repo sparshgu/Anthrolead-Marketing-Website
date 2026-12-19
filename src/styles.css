@@ -1,25 +1,38 @@
 /* ===== Design tokens ===== */
 :root {
-  /* Color */
-  --ink: #0a1428;
-  --ink-soft: #101e3b;
-  --ink-border: rgba(255, 255, 255, 0.09);
-  --paper: #f6f8fc;
+  /* Palette */
+  --forest: #143b29;
+  --forest-deep: #0c291c;
+  --forest-card: #1a4732;
+  --forest-border: rgba(255, 255, 255, 0.14);
+
+  --lime: #a3e67e;
+  --lime-hover: #b6ef96;
+  --lime-soft: rgba(163, 230, 126, 0.2);
+
+  --ink: #112219;
+  --ink-soft: #1a4732;
+  --ink-border: rgba(255, 255, 255, 0.14);
+
+  --paper: #eff1e6;
+  --paper-alt: #e7eadc;
   --paper-card: #ffffff;
-  --paper-border: #e5e9f2;
+  --paper-border: #dde2d2;
   --white: #ffffff;
-  --text-muted-dark: #93a0bd;
-  --text-muted-light: #5b6478;
 
-  --accent: #2f6fef;
-  --accent-2: #5b8dff;
-  --accent-soft: rgba(47, 111, 239, 0.14);
+  --text-muted-dark: #b9cbc1;
+  --text-muted-light: #55655b;
 
-  --stage-new: #2f6fef;
-  --stage-contacted: #22c55e;
-  --stage-followup: #f5a623;
-  --stage-qualified: #7c5cfc;
-  --stage-converted: #14b8a6;
+  --accent: #1d6f47;
+  --accent-2: #a3e67e;
+  --accent-soft: rgba(29, 111, 71, 0.12);
+
+  /* Pipeline stage colors */
+  --stage-new: #16a34a;
+  --stage-contacted: #2563eb;
+  --stage-followup: #f59e0b;
+  --stage-qualified: #8b5cf6;
+  --stage-converted: #15803d;
 
   /* Type */
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
@@ -27,20 +40,25 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Layout */
-  --max-w: 1180px;
+  --max-w: 1160px;
   --radius-sm: 10px;
   --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-lg: 22px;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
 }
 
 body {
@@ -48,7 +66,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 h1,
@@ -57,8 +75,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   margin: 0;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -88,7 +106,7 @@ button {
 }
 
 .section {
-  padding: 96px 24px;
+  padding: 84px 24px;
 }
 
 .section-inner {
@@ -98,7 +116,7 @@ button {
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -110,60 +128,124 @@ button {
 
 .eyebrow::before {
   content: '';
-  width: 16px;
+  width: 14px;
   height: 1.5px;
-  background: var(--accent);
+  background: currentColor;
   display: inline-block;
 }
 
 .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 15px;
-  padding: 13px 24px;
+  font-size: 14.5px;
+  padding: 12px 24px;
   border-radius: 999px;
   border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+/* 21st.dev Klyv-inspired sweep sheen on hover */
+.btn-lime::after,
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-lime:hover::after,
+.btn-primary:hover::after {
+  transform: translateX(320%) skewX(-20deg);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(0);
+}
+
+/* Lime CTA for dark forest surfaces & high-contrast actions */
+.btn-lime {
+  background: var(--lime);
+  color: var(--forest-deep);
+  box-shadow: 0 10px 26px -10px rgba(163, 230, 126, 0.65);
+}
+
+.btn-lime:hover {
+  background: var(--lime-hover);
+  box-shadow: 0 16px 32px -12px rgba(163, 230, 126, 0.75);
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--forest);
   color: var(--white);
-  box-shadow: 0 8px 20px -6px rgba(47, 111, 239, 0.55);
+  box-shadow: 0 10px 24px -10px rgba(20, 59, 41, 0.48);
 }
 
 .btn-primary:hover {
-  background: var(--accent-2);
+  background: var(--accent);
+  box-shadow: 0 16px 32px -12px rgba(20, 59, 41, 0.56);
 }
 
 .btn-ghost-dark {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.05);
   color: var(--white);
-  border-color: var(--ink-border);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .btn-ghost-dark:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--lime);
+  background: rgba(255, 255, 255, 0.11);
 }
 
 .btn-ghost-light {
-  background: transparent;
+  background: var(--white);
   color: var(--ink);
   border-color: var(--paper-border);
 }
 
 .btn-ghost-light:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--forest);
+  color: var(--forest);
+  box-shadow: 0 10px 22px -14px rgba(20, 59, 41, 0.3);
+}
+
+/* Shared checkmark icon circle */
+.check-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

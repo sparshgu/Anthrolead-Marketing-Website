@@ -1,26 +1,44 @@
 <footer class="footer">
-  <div class="section-inner footer-inner">
-    <div class="footer-brand">
-      <div class="footer-logo">
-        <img src="assets/logo-mark.png" alt="Anthrolead" width="22" height="22" />
-        <span class="logo-text">Anthro<em>lead</em></span>
+  <div class="section-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/logo-mark.png" alt="Anthrolead" width="24" height="24" />
+          <span class="logo-text">Anthro<em>lead</em></span>
+        </div>
+        <p>Smart CRM. Easy Management.</p>
+        <p>Better Results.</p>
+        <p class="footer-loc">Noida, Uttar Pradesh, India</p>
       </div>
-      <p>Smart CRM. Easy Management. Better Results.</p>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a [routerLink]="['/']" fragment="features">Features</a></li>
+          <li><a [routerLink]="['/']" fragment="pricing">Pricing</a></li>
+          <li><a [routerLink]="['/']" fragment="how-it-works">How it works</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:anthrolead@gmail.com">anthrolead&#64;gmail.com</a></li>
+          <li><a href="tel:+917011791093">+91 70117 91093</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#terms">Terms</a></li>
+        </ul>
+      </div>
     </div>
 
-    <nav class="footer-links">
-      <a [routerLink]="['/']" fragment="features">Features</a>
-      <a [routerLink]="['/']" fragment="why">Why Anthrolead</a>
-      <a routerLink="/pricing">Pricing</a>
-      <a [routerLink]="['/']" fragment="contact">Contact</a>
-    </nav>
-
-    <div class="footer-legal">
+    <div class="footer-bottom">
       <span>&copy; {{ year }} Anthrolead. All rights reserved.</span>
-      <div class="footer-legal-links">
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#terms">Terms &amp; Conditions</a>
-      </div>
     </div>
   </div>
 </footer>

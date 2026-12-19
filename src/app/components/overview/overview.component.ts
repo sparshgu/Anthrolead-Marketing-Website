@@ -1,4 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
+
+interface WalkthroughSlide {
+  step: number;
+  caption: string;
+  tag: string;
+  headline: string;
+  rows: { title: string; sub: string; badge: string }[];
+}
 
 @Component({
   selector: 'app-overview',
@@ -7,23 +15,64 @@ import { Component } from '@angular/core';
   styleUrl: './overview.component.css',
 })
 export class OverviewComponent {
+  activeIndex = signal(0);
+
+  slides: WalkthroughSlide[] = [
+    {
+      step: 1,
+      caption: 'Capture leads from Excel, forms, and WhatsApp in one click.',
+      tag: 'Lead Capture',
+      headline: '248 new leads validated & imported',
+      rows: [
+        { title: 'Amit Sharma · ABC Pvt. Ltd.', sub: 'Source: Website Demo', badge: 'New' },
+        { title: 'Neha Singh · XYZ Solutions', sub: 'Source: Excel Import', badge: 'Assigned' },
+      ],
+    },
+    {
+      step: 2,
+      caption: 'Schedule follow-ups with automatic reminders before leads go cold.',
+      tag: 'Follow-ups',
+      headline: 'Zero missed callbacks this week',
+      rows: [
+        { title: 'Sandeep Rao · Rao Industries', sub: 'Callback at 03:00 PM', badge: 'Due today' },
+        { title: 'Anjali Nair · Nair Services', sub: 'WhatsApp follow-up sent', badge: 'Done' },
+      ],
+    },
+    {
+      step: 3,
+      caption: 'Assign tasks and track every rep’s activity in real time.',
+      tag: 'Team Tasks',
+      headline: '94% on-time task completion rate',
+      rows: [
+        { title: 'Send 3-Year Plan quote', sub: 'Owner: Riya · Priority High', badge: 'Active' },
+        { title: 'Onboarding call with Yadav Group', sub: 'Owner: Aman · Completed', badge: 'Done' },
+      ],
+    },
+    {
+      step: 4,
+      caption: 'Watch deals move across stages and export instant reports.',
+      tag: 'Analytics',
+      headline: '28.5% average conversion rate',
+      rows: [
+        { title: 'Deepak Yadav · Yadav Group', sub: 'Closed · 3-Year Plan (10 staff)', badge: 'Converted' },
+        { title: 'Ritika Shah · Shah Enterprises', sub: 'Closed · Annual Plan', badge: 'Converted' },
+      ],
+    },
+  ];
+
+  currentSlide = computed(() => this.slides[this.activeIndex()]);
+
   points = [
-    'Centralize every contact and lead in one place',
-    'Track every follow-up and interaction automatically',
-    'Assign tasks and keep your team accountable',
-    'Get real-time reports and actionable insights',
-    'Access your pipeline from anywhere, anytime',
+    'Centralize all your contacts and leads in one calm workspace',
+    'Track every follow-up, call, and WhatsApp interaction automatically',
+    'Assign tasks and get real-time reports without chasing spreadsheets',
   ];
 
-  breakdown = [
-    { label: 'New', value: 14, colorVar: '--stage-new' },
-    { label: 'Contacted', value: 26, colorVar: '--stage-contacted' },
-    { label: 'Follow Up', value: 23, colorVar: '--stage-followup' },
-    { label: 'Qualified', value: 23, colorVar: '--stage-qualified' },
-    { label: 'Converted', value: 14, colorVar: '--stage-converted' },
-  ];
+  prevSlide(): void {
+    this.activeIndex.update((i) => (i === 0 ? this.slides.length - 1 : i - 1));
+  }
 
-  getOffset(index: number): number {
-    return this.breakdown.slice(0, index).reduce((sum, s) => sum + s.value, 0);
+  nextSlide(): void {
+    this.activeIndex.update((i) => (i + 1) % this.slides.length);
   }
 }

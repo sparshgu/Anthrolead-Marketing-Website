@@ -1,77 +1,147 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-interface Feature {
-  icon: string;
-  title: string;
-  desc: string;
-  points: string[];
-  image: string;
-  imageAlt: string;
+type MiniTab = 'kanban' | 'reports' | 'import';
+
+interface ChecklistRow {
+  label: string;
+  value: string;
+}
+
+interface TimelineStage {
+  label: string;
+  days: number;
+  tone: 'light' | 'mint' | 'lime';
+}
+
+interface KanbanCol {
+  label: string;
+  count: number;
+  color: string;
+  leads: { name: string; company: string }[];
 }
 
 @Component({
   selector: 'app-features',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './features.component.html',
   styleUrl: './features.component.css',
 })
-export class FeaturesComponent {
-  features: Feature[] = [
+export class FeaturesComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('checklistRef') checklistRef?: ElementRef<HTMLElement>;
+  @ViewChild('timelineRef') timelineRef?: ElementRef<HTMLElement>;
+
+  checklistInView = signal(false);
+  timelineInView = signal(false);
+  activeMiniTab = signal<MiniTab>('kanban');
+
+  private observer?: IntersectionObserver;
+
+  readonly digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  readonly odometerDigits = [9, 8];
+  readonly digitHeight = 44;
+
+  checklistRows: ChecklistRow[] = [
+    { label: 'Website & WhatsApp sync', value: 'Instant' },
+    { label: 'Auto-assign to sales rep', value: 'Active' },
+    { label: '5-stage pipeline tracking', value: 'Live' },
+    { label: 'Notes, docs & call logs', value: '360° view' },
+  ];
+
+  timelineStages: TimelineStage[] = [
+    { label: 'New', days: 2, tone: 'light' },
+    { label: 'Contacted', days: 3, tone: 'mint' },
+    { label: 'Follow Up', days: 4, tone: 'lime' },
+    { label: 'Qualified', days: 3, tone: 'mint' },
+    { label: 'Converted', days: 2, tone: 'light' },
+  ];
+  readonly totalDays = 14;
+  readonly dayTicks = [0, 2, 4, 6, 8, 10, 12, 14];
+
+  kanbanColumns: KanbanCol[] = [
     {
-      icon: 'leads',
-      title: 'Lead management',
-      desc: 'Capture leads from every source and move them through a structured pipeline.',
-      points: ['Add leads manually or import in bulk', 'Customizable pipeline stages', 'Assign leads to team members'],
-      image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Sales team reviewing leads together',
+      label: 'New',
+      count: 120,
+      color: '#16a34a',
+      leads: [
+        { name: 'Amit Sharma', company: 'ABC Pvt. Ltd.' },
+        { name: 'Neha Singh', company: 'XYZ Solutions' },
+      ],
     },
     {
-      icon: 'bell',
-      title: 'Follow-up automation',
-      desc: "Never miss a follow-up with reminders that fire before a lead goes cold.",
-      points: ['Set next follow-up date & time', 'Automated reminders & notifications', 'Overdue follow-ups at a glance'],
-      image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Team member working with follow-up tasks',
+      label: 'Follow Up',
+      count: 60,
+      color: '#f59e0b',
+      leads: [
+        { name: 'Sandeep Rao', company: 'Rao Industries' },
+        { name: 'Anjali Nair', company: 'Nair Services' },
+      ],
     },
     {
-      icon: 'contact',
-      title: 'Contact & customer management',
-      desc: 'Every contact, company, and interaction stored in one 360° view.',
-      points: ['Custom fields & tags', 'Call, email & WhatsApp integration', 'Documents & attachments'],
-      image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Colleagues connecting during a customer meeting',
-    },
-    {
-      icon: 'tasks',
-      title: 'Task & team management',
-      desc: 'Assign work, set priorities, and see exactly where your team stands.',
-      points: ['Create & assign tasks', 'Due dates & priorities', 'Team performance dashboard'],
-      image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Team planning tasks around a table',
-    },
-    {
-      icon: 'reports',
-      title: 'Reports & analytics',
-      desc: 'Real-time, exportable reports so decisions are based on data, not guesses.',
-      points: ['Leads by status & source', 'Conversion rate tracking', 'Export to Excel or PDF'],
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Analytics dashboard on a laptop screen',
-    },
-    {
-      icon: 'import',
-      title: 'Bulk import & export',
-      desc: 'Bring your existing contact lists in, or take your data out, in one click.',
-      points: ['Excel template provided', 'Validate & preview before import', 'Secure, error-free imports'],
-      image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Professional working with customer data',
-    },
-    {
-      icon: 'integrations',
-      title: 'Integrations & access',
-      desc: 'Work from your desktop or your pocket, with the tools you already use.',
-      points: ['WhatsApp & email integration', 'Desktop and mobile access', 'Role-based access control'],
-      image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Business team collaborating across devices',
+      label: 'Converted',
+      count: 30,
+      color: '#143b29',
+      leads: [
+        { name: 'Deepak Yadav', company: 'Yadav Group' },
+        { name: 'Ritika Shah', company: 'Shah Enterprises' },
+      ],
     },
   ];
+
+  reportSources = [
+    { label: 'Website Demo Form', pct: 42 },
+    { label: 'WhatsApp Inquiries', pct: 31 },
+    { label: 'Partner Referrals', pct: 18 },
+    { label: 'Excel Bulk Import', pct: 9 },
+  ];
+
+  importRows = [
+    { name: 'Vikram Joshi', phone: '+91 98112 44091', status: 'Valid' },
+    { name: 'Meera Kulkarni', phone: '+91 97654 22108', status: 'Valid' },
+    { name: 'Arjun Desai', phone: '+91 99201 77834', status: 'Valid' },
+  ];
+
+  ngAfterViewInit(): void {
+    if (typeof IntersectionObserver === 'undefined') {
+      this.checklistInView.set(true);
+      this.timelineInView.set(true);
+      return;
+    }
+
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (entry.target === this.checklistRef?.nativeElement) {
+            this.checklistInView.set(true);
+            this.observer?.unobserve(entry.target);
+          }
+          if (entry.target === this.timelineRef?.nativeElement) {
+            this.timelineInView.set(true);
+            this.observer?.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    if (this.checklistRef) this.observer.observe(this.checklistRef.nativeElement);
+    if (this.timelineRef) this.observer.observe(this.timelineRef.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+  }
+
+  setMiniTab(tab: MiniTab): void {
+    this.activeMiniTab.set(tab);
+  }
+
+  getStageDelay(index: number): string {
+    const start = this.timelineStages
+      .slice(0, index)
+      .reduce((sum, s) => sum + s.days, 0);
+    return `${(0.3 + (start / this.totalDays) * 0.9).toFixed(2)}s`;
+  }
 }

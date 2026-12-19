@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(4, 12, 27, 0.68);
+  background: rgba(12, 41, 28, 0.72);
   backdrop-filter: blur(8px);
   animation: prompt-fade-in 0.25s ease both;
 }
@@ -15,7 +15,7 @@
   width: min(100%, 430px);
   padding: 42px 38px 36px;
   overflow: hidden;
-  border: 1px solid rgba(91, 141, 255, 0.2);
+  border: 1px solid rgba(163, 230, 126, 0.35);
   border-radius: var(--radius-lg);
   background: var(--paper-card);
   box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.65);
@@ -31,7 +31,7 @@
   width: 260px;
   height: 200px;
   border-radius: 50%;
-  background: rgba(47, 111, 239, 0.16);
+  background: rgba(163, 230, 126, 0.22);
   filter: blur(30px);
   transform: translateX(-50%);
 }

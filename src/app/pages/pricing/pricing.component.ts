@@ -1,15 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 interface Plan {
   name: string;
+  unitPrice: number;
   price: string;
   period: string;
   desc: string;
-  ctaLabel: string;
-  colorVar: string;
+  billingNote: string;
+  effectiveNote: string;
+  badge?: string;
   popular?: boolean;
-  icon: 'calendar' | 'calendar-clock' | 'diamond';
 }
 
 @Component({
@@ -20,53 +21,68 @@ interface Plan {
   styleUrl: './pricing.component.css',
 })
 export class PricingComponent {
+  readonly minStaff = 10;
+  staffCount = signal(10);
+  presets = [10, 25, 50, 100];
+
   plans: Plan[] = [
     {
       name: 'Annual Plan',
+      unitPrice: 1549,
       price: '₹1,549',
-      period: 'Per Staff / Year',
+      period: '/ staff / year',
       desc: 'Perfect for small businesses getting started.',
-      ctaLabel: 'Billed Annually',
-      colorVar: '--stage-contacted',
-      icon: 'calendar',
+      billingNote: 'Billed annually',
+      effectiveNote: 'Effective ₹129 / staff / month',
     },
     {
       name: '3-Year Plan',
+      unitPrice: 2999,
       price: '₹2,999',
-      period: 'Per Staff / 3 Years',
+      period: '/ staff / 3 years',
       desc: 'Best value for growing companies.',
-      ctaLabel: 'Billed Once Every 3 Years',
-      colorVar: '--accent',
+      billingNote: 'Billed once every 3 years',
+      effectiveNote: 'Effective ₹83 / staff / month',
+      badge: 'Most popular · Save 35%',
       popular: true,
-      icon: 'calendar-clock',
     },
     {
       name: 'Lifetime Plan',
+      unitPrice: 7500,
       price: '₹7,500',
-      period: 'Per Staff / Lifetime',
+      period: '/ staff / lifetime',
       desc: 'One-time payment for lifetime access.',
-      ctaLabel: 'One-Time Payment',
-      colorVar: '--stage-qualified',
-      icon: 'diamond',
+      billingNote: 'One-time payment',
+      effectiveNote: 'Zero recurring renewal fees',
     },
   ];
 
   included = [
     'Lead Management',
+    'Reports and Analytics',
     'Contact Management',
-    'Task Management',
-    'Reports & Analytics',
     'WhatsApp Integration',
+    'Task Management',
     'Team Access',
-    'Mobile & Desktop Access',
-    'Import & Export',
+    'Mobile and Desktop Access',
+    'Import and Export',
     'Secure Cloud Backup',
     'Free Updates',
   ];
 
-  examplePricing = [
-    { label: '10 Staff (Annual)', value: '₹15,490', colorVar: '--stage-contacted' },
-    { label: '10 Staff (3 Years)', value: '₹29,990', colorVar: '--accent' },
-    { label: '10 Staff (Lifetime)', value: '₹75,000', colorVar: '--stage-qualified' },
-  ];
+  setStaff(count: number): void {
+    this.staffCount.set(Math.max(this.minStaff, count));
+  }
+
+  decrement(): void {
+    this.setStaff(this.staffCount() - 5);
+  }
+
+  increment(): void {
+    this.setStaff(this.staffCount() + 5);
+  }
+
+  formatTotal(unitPrice: number): string {
+    return '₹' + (unitPrice * this.staffCount()).toLocaleString('en-IN');
+  }
 }

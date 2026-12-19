@@ -1,61 +1,71 @@
 <section class="section get-started" id="get-started">
-  <div class="section-inner get-started-grid">
-    <div class="gs-copy">
-      <span class="eyebrow">Get started</span>
-      <h2 class="gs-title">Streamline your sales process today</h2>
-      <p class="gs-desc">
-        Build better relationships and grow your business with Anthrolead —
-        set up takes minutes, not weeks.
-      </p>
+  <div class="section-inner gs-inner" id="contact">
+    <h2 class="gs-title">Get started today</h2>
+    <p class="gs-desc">
+      Streamline your sales process, build better relationships and grow your
+      business with Anthrolead.
+    </p>
 
-      <div class="gs-actions">
-        <a href="#contact" class="btn btn-primary">Book a Free Demo</a>
-        <a routerLink="/pricing" class="btn btn-ghost-light">Start 7-Day Free Trial</a>
+    @if (!submitted()) {
+      <form (ngSubmit)="onSubmit()" class="gs-form-bar">
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          placeholder="Your name"
+          aria-label="Your name"
+          required
+        />
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="you@company.com"
+          aria-label="Work email"
+          required
+        />
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="phone"
+          placeholder="+91 70117 91093"
+          aria-label="Phone number"
+          required
+        />
+        <button type="submit" class="btn btn-lime gs-submit">
+          Request Callback
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="gs-alt-actions">
+        <a routerLink="/demo" class="btn btn-white">Book a Free Demo</a>
+        <a href="#pricing" class="btn btn-ghost-dark">Start 7-Day Free Trial</a>
       </div>
-
-      <div class="gs-contact" id="contact">
-        <div class="gs-contact-item">
-          <span class="gs-contact-label">Call us</span>
-          <span>+91 98765 43210 · +91 99718 93947</span>
-        </div>
-        <div class="gs-contact-item">
-          <span class="gs-contact-label">Email</span>
-          <span>support&#64;anthrolead.com</span>
-        </div>
-        <div class="gs-contact-item">
-          <span class="gs-contact-label">Office</span>
-          <span>Noida, Uttar Pradesh, India</span>
-        </div>
+    } @else {
+      <div class="gs-success" role="status">
+        <span class="success-check" aria-hidden="true">✓</span>
+        <span>Thanks, <b>{{ name }}</b>! We’ll reach out to <b>{{ phone }}</b> / <b>{{ email }}</b> shortly.</span>
       </div>
-    </div>
+    }
 
-    <div class="gs-form-card">
-      @if (!submitted()) {
-        <h3 class="gs-form-title">Request a callback</h3>
-        <p class="gs-form-sub">Our team gets back to you within one business day.</p>
-
-        <form (ngSubmit)="onSubmit()" class="gs-form">
-          <label>
-            Name
-            <input type="text" name="name" [(ngModel)]="name" placeholder="Your name" required />
-          </label>
-          <label>
-            Work email
-            <input type="email" name="email" [(ngModel)]="email" placeholder="you&#64;company.com" required />
-          </label>
-          <label>
-            Phone
-            <input type="tel" name="phone" [(ngModel)]="phone" placeholder="+91 00000 00000" required />
-          </label>
-          <button type="submit" class="btn btn-primary gs-submit">Request callback</button>
-        </form>
-      } @else {
-        <div class="gs-success">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M8 12.3 10.7 15 16 9"/></svg>
-          <h3>Thanks, {{ name || 'there' }}!</h3>
-          <p>We've got your details — someone from the Anthrolead team will call you shortly.</p>
-        </div>
+    <div class="gs-contact-grid">
+      @for (item of contactItems; track item.label) {
+        @if (item.href) {
+          <a
+            class="gs-contact-tile"
+            [href]="item.href"
+            [attr.target]="item.external ? '_blank' : null"
+            [attr.rel]="item.external ? 'noopener noreferrer' : null"
+          >
+            {{ item.label }}
+          </a>
+        } @else {
+          <div class="gs-contact-tile">{{ item.label }}</div>
+        }
       }
     </div>
+
+    <p class="gs-tagline">A better CRM today, a stronger business tomorrow.</p>
   </div>
 </section>
