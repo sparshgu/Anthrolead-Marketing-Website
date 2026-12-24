@@ -1,0 +1,71 @@
+<main class="legal-page">
+  <section class="legal-hero">
+    <div class="section-inner legal-hero-inner">
+      <div class="legal-breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ doc().title }}</span>
+      </div>
+
+      <h1>{{ doc().title }}</h1>
+      <p class="legal-sub">{{ doc().subtitle }}</p>
+
+      <div class="legal-meta">
+        <span class="updated-pill">Last updated: {{ doc().updated }}</span>
+
+        <div class="doc-switch" role="navigation" aria-label="Legal documents">
+          <a routerLink="/privacy" class="switch-link" [class.active]="doc().key === 'privacy'">
+            Privacy Policy
+          </a>
+          <a routerLink="/terms" class="switch-link" [class.active]="doc().key === 'terms'">
+            Terms &amp; Conditions
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legal-body">
+    <div class="section-inner legal-grid">
+      <aside class="legal-toc" aria-label="On this page">
+        <span class="toc-title">Contents</span>
+        <ul>
+          @for (sec of doc().sections; track sec.id) {
+            <li>
+              <a [routerLink]="['/' + doc().key]" [fragment]="sec.id">{{ sec.title }}</a>
+            </li>
+          }
+        </ul>
+      </aside>
+
+      <article class="legal-card">
+        @for (sec of doc().sections; track sec.id) {
+          <section class="legal-section" [id]="sec.id">
+            <h2>{{ sec.title }}</h2>
+            @for (p of sec.paragraphs; track p) {
+              <p>{{ p }}</p>
+            }
+            @if (sec.bullets?.length) {
+              <ul>
+                @for (b of sec.bullets; track b) {
+                  <li>{{ b }}</li>
+                }
+              </ul>
+            }
+          </section>
+        }
+
+        <div class="legal-footer-bar">
+          <div>
+            <strong>Have questions?</strong>
+            <span>Write to <a href="mailto:anthrolead@gmail.com">anthrolead&#64;gmail.com</a> or call +91 70117 91093.</span>
+          </div>
+          <div class="legal-actions">
+            <a routerLink="/" class="btn btn-ghost-light">Back to Home</a>
+            <a routerLink="/demo" class="btn btn-primary">Book a Free Demo</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>

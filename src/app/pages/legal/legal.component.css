@@ -1,0 +1,213 @@
+.legal-page { background: var(--paper); }
+
+.legal-hero {
+  background: var(--forest);
+  color: var(--white);
+  padding: 56px 24px 52px;
+}
+
+.legal-hero-inner { max-width: 1060px; }
+
+.legal-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted-dark);
+}
+
+.legal-breadcrumb a:hover { color: var(--lime); }
+
+.legal-hero h1 {
+  margin-top: 16px;
+  font-size: clamp(34px, 4.8vw, 50px);
+  font-weight: 700;
+  color: var(--white);
+}
+
+.legal-sub {
+  margin-top: 14px;
+  max-width: 620px;
+  font-size: 16.5px;
+  color: var(--text-muted-dark);
+}
+
+.legal-meta {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.updated-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--lime);
+}
+
+.doc-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.switch-link {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted-dark);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.switch-link:hover { color: var(--white); }
+
+.switch-link.active {
+  background: var(--lime);
+  color: var(--forest-deep);
+}
+
+/* ---- Body Layout ---- */
+.legal-body { padding-top: 48px; }
+
+.legal-grid {
+  max-width: 1060px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.legal-toc {
+  position: sticky;
+  top: 88px;
+  background: var(--white);
+  border: 1px solid var(--paper-border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.toc-title {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted-light);
+  margin-bottom: 12px;
+}
+
+.legal-toc ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.legal-toc a {
+  font-size: 13px;
+  color: var(--text-muted-light);
+  line-height: 1.35;
+  transition: color 0.15s ease;
+}
+
+.legal-toc a:hover { color: var(--forest); }
+
+.legal-card {
+  background: var(--white);
+  border: 1px solid var(--paper-border);
+  border-radius: 22px;
+  padding: 36px;
+  box-shadow: 0 20px 44px -28px rgba(17, 34, 25, 0.2);
+}
+
+.legal-section + .legal-section {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--paper-border);
+}
+
+.legal-section { scroll-margin-top: 88px; }
+
+.legal-section h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.legal-section p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--text-muted-light);
+  line-height: 1.68;
+}
+
+.legal-section ul {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.legal-section li {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.legal-footer-bar {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--paper-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.legal-footer-bar strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.legal-footer-bar span {
+  font-size: 13.5px;
+  color: var(--text-muted-light);
+}
+
+.legal-footer-bar span a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .legal-grid { grid-template-columns: 1fr; }
+  .legal-toc { position: static; }
+}
+
+@media (max-width: 560px) {
+  .legal-hero { padding: 40px 20px; }
+  .legal-card { padding: 24px 18px; }
+  .legal-actions { width: 100%; }
+  .legal-actions .btn { flex: 1 1 140px; }
+}

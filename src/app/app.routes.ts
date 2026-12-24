@@ -20,5 +20,17 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/demo/demo.component').then((m) => m.DemoComponent),
     title: 'Book a Free Demo — Anthrolead',
   },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./pages/legal/legal.component').then((m) => m.LegalComponent),
+    data: { doc: 'privacy' },
+    title: 'Privacy Policy — Anthrolead',
+  },
+  {
+    path: 'terms',
+    loadComponent: () => import('./pages/legal/legal.component').then((m) => m.LegalComponent),
+    data: { doc: 'terms' },
+    title: 'Terms & Conditions — Anthrolead',
+  },
   { path: '**', redirectTo: '' },
 ];
